@@ -32,24 +32,24 @@ if (typeof document !== "undefined") {
 }
 
 // ---------- site palette ----------
-const BG = "#050807";
-const PANEL = "#0b110f";
-const AQUA = "#3dffc0";
-const NEON = "#00ffad";
-const FW = "#f2f7f5";
-const ICE = "#d4eae2";
-const MUTE = "#98a49f";
-const DIM = "#6f7b76";
-const FAINT = "#4e5954";
-const CRIT = "#ff5c8a";
-const ALERT = "#f2b45a";
-const LINE = "rgba(210,232,224,0.10)";
+export const BG = "#050807";
+export const PANEL = "#0b110f";
+export const AQUA = "#3dffc0";
+export const NEON = "#00ffad";
+export const FW = "#f2f7f5";
+export const ICE = "#d4eae2";
+export const MUTE = "#98a49f";
+export const DIM = "#6f7b76";
+export const FAINT = "#4e5954";
+export const CRIT = "#ff5c8a";
+export const ALERT = "#f2b45a";
+export const LINE = "rgba(210,232,224,0.10)";
 
-const W = 1920;
-const H = 1080;
-const C = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
-const out = Easing.bezier(0.16, 1, 0.3, 1);
-const io = Easing.bezier(0.65, 0, 0.35, 1);
+export const W = 1920;
+export const H = 1080;
+export const C = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+export const out = Easing.bezier(0.16, 1, 0.3, 1);
+export const io = Easing.bezier(0.65, 0, 0.35, 1);
 
 // score: ~100 bpm, beat n at frame 16 + 18n. cut points follow the music.
 const S = {
@@ -73,7 +73,7 @@ const S = {
   total: 1530,
 };
 
-const sans = (size: number, color = FW, weight = 700): React.CSSProperties => ({
+export const sans = (size: number, color = FW, weight = 700): React.CSSProperties => ({
   fontFamily: SANS,
   fontWeight: weight,
   fontStretch: "112%",
@@ -83,7 +83,7 @@ const sans = (size: number, color = FW, weight = 700): React.CSSProperties => ({
   textTransform: "uppercase",
   color,
 });
-const serif = (size: number, color = FW): React.CSSProperties => ({
+export const serif = (size: number, color = FW): React.CSSProperties => ({
   fontFamily: SERIF,
   fontStyle: "italic",
   fontWeight: 400,
@@ -92,7 +92,7 @@ const serif = (size: number, color = FW): React.CSSProperties => ({
   letterSpacing: -size * 0.01,
   color,
 });
-const mono = (size: number, color = MUTE, ls = 0.16): React.CSSProperties => ({
+export const mono = (size: number, color = MUTE, ls = 0.16): React.CSSProperties => ({
   fontFamily: MONO,
   fontSize: size,
   letterSpacing: `${ls}em`,
@@ -101,7 +101,7 @@ const mono = (size: number, color = MUTE, ls = 0.16): React.CSSProperties => ({
 });
 
 // ---------- helpers ----------
-const BlurDefs: React.FC = () => (
+export const BlurDefs: React.FC = () => (
   <svg width="0" height="0" style={{ position: "absolute" }}>
     {[6, 14, 28, 50].map((s) => (
       <filter id={`mb${s}`} key={s} x="-50%" y="-10%" width="200%" height="120%">
@@ -110,35 +110,35 @@ const BlurDefs: React.FC = () => (
     ))}
   </svg>
 );
-const mbFilter = (v: number) => {
+export const mbFilter = (v: number) => {
   const a = Math.abs(v);
   if (a < 4) return undefined;
   const s = [6, 14, 28, 50].reduce((p, c) => (Math.abs(c - a * 0.5) < Math.abs(p - a * 0.5) ? c : p));
   return `url(#mb${s})`;
 };
-const rise = (f: number, at: number, d = 40, len = 10): React.CSSProperties => ({
+export const rise = (f: number, at: number, d = 40, len = 10): React.CSSProperties => ({
   transform: `translateY(${interpolate(f, [at, at + len], [d, 0], { ...C, easing: out })}px)`,
   opacity: interpolate(f, [at, at + len * 0.6], [0, 1], C),
 });
 // soft "focus pull" reveal, used for serif lines
-const focus = (f: number, at: number, len = 14): React.CSSProperties => ({
+export const focus = (f: number, at: number, len = 14): React.CSSProperties => ({
   opacity: interpolate(f, [at, at + len], [0, 1], C),
   filter: `blur(${interpolate(f, [at, at + len], [14, 0], { ...C, easing: out })}px)`,
   transform: `translateY(${interpolate(f, [at, at + len], [14, 0], { ...C, easing: out })}px)`,
 });
-const pop = (f: number, at: number): React.CSSProperties => {
+export const pop = (f: number, at: number): React.CSSProperties => {
   const s = interpolate(f, [at, at + 4, at + 9], [0.5, 1.08, 1], { ...C, easing: out });
   return { transform: `scale(${s})`, opacity: f >= at ? 1 : 0 };
 };
 const fadeOut = (f: number, dur: number, len = 6) => interpolate(f, [dur - len, dur], [1, 0], C);
 
 type Cam = { cx: number; cy: number; w: number };
-const camAt = (f: number, keys: [number, Cam][], ease = io): Cam => {
+export const camAt = (f: number, keys: [number, Cam][], ease = io): Cam => {
   const fs = keys.map((k) => k[0]);
   const g = (k: keyof Cam) => interpolate(f, fs, keys.map((x) => x[1][k]), { ...C, easing: ease });
   return { cx: g("cx"), cy: g("cy"), w: g("w") };
 };
-const Page: React.FC<{ cam: Cam; children: React.ReactNode; style?: React.CSSProperties }> = ({ cam, children, style }) => {
+export const Page: React.FC<{ cam: Cam; children: React.ReactNode; style?: React.CSSProperties }> = ({ cam, children, style }) => {
   const s = W / cam.w;
   return (
     <AbsoluteFill style={{ overflow: "hidden", ...style }}>
@@ -148,11 +148,11 @@ const Page: React.FC<{ cam: Cam; children: React.ReactNode; style?: React.CSSPro
     </AbsoluteFill>
   );
 };
-const Shot: React.FC<{ src: string }> = ({ src }) => <Img src={staticFile(src)} style={{ width: W, height: H, display: "block" }} />;
-const Clip: React.FC<{ src: string; from?: number }> = ({ src, from = 0 }) => (
+export const Shot: React.FC<{ src: string }> = ({ src }) => <Img src={staticFile(src)} style={{ width: W, height: H, display: "block" }} />;
+export const Clip: React.FC<{ src: string; from?: number }> = ({ src, from = 0 }) => (
   <OffthreadVideo src={staticFile(src)} startFrom={from} muted style={{ width: W, height: H, display: "block" }} />
 );
-const Photo: React.FC<{ name: string; f: number; dur: number; from?: number; to?: number; dx?: number; grade?: string }> = ({ name, f, dur, from = 1.16, to = 1.05, dx = 0, grade }) => {
+export const Photo: React.FC<{ name: string; f: number; dur: number; from?: number; to?: number; dx?: number; grade?: string }> = ({ name, f, dur, from = 1.16, to = 1.05, dx = 0, grade }) => {
   const s = interpolate(f, [0, dur], [from, to], C);
   const x = interpolate(f, [0, dur], [0, dx], C);
   return (
@@ -162,7 +162,7 @@ const Photo: React.FC<{ name: string; f: number; dur: number; from?: number; to?
   );
 };
 
-const Logo: React.FC<{ size: number; parts?: number[]; color?: string }> = ({ size, parts = [1, 1, 1], color = NEON }) => (
+export const Logo: React.FC<{ size: number; parts?: number[]; color?: string }> = ({ size, parts = [1, 1, 1], color = NEON }) => (
   <svg width={size} height={size} viewBox="0 0 32 32" style={{ overflow: "visible" }}>
     <g fill={color} stroke={color} strokeWidth={1.4} strokeLinejoin="round">
       {["M7 5.5H29L25 11.1H3Z", "M7 14.3H22L18 19.9H3Z", "M7 23.1H15L11 28.7H3Z"].map((d, i) => (
@@ -171,7 +171,7 @@ const Logo: React.FC<{ size: number; parts?: number[]; color?: string }> = ({ si
     </g>
   </svg>
 );
-const Tag: React.FC<{ children: React.ReactNode; color?: string; style?: React.CSSProperties; size?: number }> = ({ children, color = AQUA, style, size = 19 }) => (
+export const Tag: React.FC<{ children: React.ReactNode; color?: string; style?: React.CSSProperties; size?: number }> = ({ children, color = AQUA, style, size = 19 }) => (
   <div style={{ display: "flex", alignItems: "center", gap: 14, ...mono(size, color), fontWeight: 600, ...style }}>
     <svg width="22" height="10" viewBox="0 0 22 10">
       <path d="M5 0H22L17 10H0Z" fill={color} />
@@ -187,7 +187,7 @@ const Lock: React.FC<{ size?: number; color?: string }> = ({ size = 20, color = 
 );
 
 // ---------- finishing layers ----------
-const Grain: React.FC = () => {
+export const Grain: React.FC = () => {
   const f = useCurrentFrame();
   return (
     <AbsoluteFill style={{ pointerEvents: "none" }}>
@@ -202,7 +202,7 @@ const Grain: React.FC = () => {
   );
 };
 // aurora-coloured light leak, drifts across
-const Leak: React.FC<{ at: number; len: number; x0?: number; x1?: number; peak?: number }> = ({ at, len, x0 = -400, x1 = 1600, peak = 0.35 }) => {
+export const Leak: React.FC<{ at: number; len: number; x0?: number; x1?: number; peak?: number }> = ({ at, len, x0 = -400, x1 = 1600, peak = 0.35 }) => {
   const f = useCurrentFrame();
   if (f < at || f > at + len) return null;
   const k = (f - at) / len;
@@ -214,7 +214,7 @@ const Leak: React.FC<{ at: number; len: number; x0?: number; x1?: number; peak?:
     </AbsoluteFill>
   );
 };
-const Flash: React.FC<{ at: number; len?: number; color?: string; peak?: number }> = ({ at, len = 6, color = FW, peak = 0.85 }) => {
+export const Flash: React.FC<{ at: number; len?: number; color?: string; peak?: number }> = ({ at, len = 6, color = FW, peak = 0.85 }) => {
   const f = useCurrentFrame();
   const o = interpolate(f, [at, at + 1, at + len], [0, peak, 0], C);
   return <AbsoluteFill style={{ background: color, opacity: o, pointerEvents: "none" }} />;
@@ -236,7 +236,7 @@ const weave = (f: number, amt = 1.6): React.CSSProperties => ({
   transform: `translate(${(random(`wx${Math.floor(f / 2)}`) - 0.5) * amt}px, ${(random(`wy${Math.floor(f / 2)}`) - 0.5) * amt}px)`,
 });
 
-const Words: React.FC<{ text: string; at: number; per?: number; style: React.CSSProperties; mode?: "rise" | "focus" }> = ({ text, at, per = 3, style, mode = "rise" }) => {
+export const Words: React.FC<{ text: string; at: number; per?: number; style: React.CSSProperties; mode?: "rise" | "focus" }> = ({ text, at, per = 3, style, mode = "rise" }) => {
   const f = useCurrentFrame();
   return (
     <div style={style}>
@@ -248,7 +248,7 @@ const Words: React.FC<{ text: string; at: number; per?: number; style: React.CSS
     </div>
   );
 };
-const Typed: React.FC<{ text: string; at: number; cps?: number; style: React.CSSProperties; caret?: boolean }> = ({ text, at, cps = 1.2, style, caret = true }) => {
+export const Typed: React.FC<{ text: string; at: number; cps?: number; style: React.CSSProperties; caret?: boolean }> = ({ text, at, cps = 1.2, style, caret = true }) => {
   const f = useCurrentFrame();
   const n = Math.max(0, Math.floor((f - at) / cps));
   const done = n >= text.length;
