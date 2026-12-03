@@ -1,0 +1,22 @@
+const { chromium } = require('playwright');
+const O=process.argv[2]; const U='http://23.189.104.86/'; const w=ms=>new Promise(r=>setTimeout(r,ms));
+(async()=>{
+ const b=await chromium.launch(); const p=await (await b.newContext({viewport:{width:1920,height:1080},deviceScaleFactor:2})).newPage();
+ const go=async u=>{await p.goto(U+u,{waitUntil:'networkidle'}); await w(2500);};
+ const at=async(sel,off=60)=>{const y=await p.evaluate(([s,o])=>document.querySelector(s).getBoundingClientRect().top+scrollY-o,[sel,off]); await p.evaluate(y=>scrollTo(0,y),y); await w(2500);};
+ await go(''); await p.screenshot({path:O+'/hero.png'});
+ await at('#threat',-300); await p.screenshot({path:O+'/threat.png'});
+ await at('#field',80); await p.screenshot({path:O+'/field.png'});
+ await at('#commit',80); await p.screenshot({path:O+'/commit.png'});
+ await at('#archive',80); await p.screenshot({path:O+'/archive.png'});
+ await at('#access',80); await p.screenshot({path:O+'/access.png'});
+ await go('command'); await w(3000); await p.screenshot({path:O+'/command.png'});
+ await go('terminal'); for(const c of ['scan','freeze GLC-08']){await p.keyboard.type(c); await p.keyboard.press('Enter'); await w(2500);} await p.screenshot({path:O+'/terminal.png'});
+ await go('clearance'); const inp=p.locator('input').first(); await inp.click(); await inp.type('Frostlzero'); await p.keyboard.press('Enter'); await w(3000);
+ const y=await inp.evaluate(e=>e.getBoundingClientRect().top+scrollY); await p.evaluate(y=>scrollTo(0,y-200),y); await w(1500); await p.screenshot({path:O+'/clearance.png'});
+ await go('deep-freeze'); await p.screenshot({path:O+'/deepfreeze.png'}); await p.evaluate(()=>scrollTo(0,900)); await w(2000); await p.screenshot({path:O+'/wave.png'});
+ await p.evaluate(()=>scrollTo(0,0)); await w(800); await p.getByText('Rehearse Absolute Zero').first().click(); await w(9000); await p.screenshot({path:O+'/zero.png'});
+ await go('files/cold-room-memo'); await p.screenshot({path:O+'/memo.png'});
+ await go('protocol'); await p.screenshot({path:O+'/protocol.png'});
+ await b.close();
+})();
