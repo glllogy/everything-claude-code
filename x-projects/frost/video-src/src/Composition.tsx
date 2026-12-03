@@ -412,18 +412,34 @@ const S3 = 150;
 const S4 = 100;
 const TOTAL = S1 + S2 + S3 + S4;
 
+const sfx: [number, string, number][] = [
+  [0, "crackle", 0.35],
+  [S1 - 8, "whoosh", 0.6],
+  [S1 + 26, "tick", 0.5],
+  [S1 + 32, "tick", 0.5],
+  [S1 + 38, "tick", 0.5],
+  [S1 + 44, "lock", 0.55],
+  [S1 + S2 - 8, "whoosh", 0.6],
+  [S1 + S2 + 22, "scan", 0.5],
+  [S1 + S2 + 95, "tick", 0.6],
+  [S1 + S2 + S3 - 8, "whoosh", 0.6],
+  [S1 + S2 + S3, "impact", 0.8],
+];
+
 export const FrostIntro: React.FC = () => {
   return (
     <AbsoluteFill>
       <Aurora />
       <Audio
-        src={staticFile("audio/ambient.mp3")}
-        volume={(f) => interpolate(f, [0, 20, TOTAL - 25, TOTAL], [0, 0.45, 0.45, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}
+        src={staticFile("audio/music.mp3")}
+        volume={(f) => interpolate(f, [0, 15, TOTAL - 20, TOTAL], [0, 0.7, 0.7, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}
       />
-      <Sequence from={6}><Audio src={staticFile("audio/vo1.mp3")} /></Sequence>
-      <Sequence from={S1 + 10}><Audio src={staticFile("audio/vo2.mp3")} /></Sequence>
-      <Sequence from={S1 + S2 + 8}><Audio src={staticFile("audio/vo3.mp3")} /></Sequence>
-      <Sequence from={S1 + S2 + S3 + 8}><Audio src={staticFile("audio/vo4.mp3")} /></Sequence>
+      <Audio src={staticFile("audio/ambient.mp3")} volume={0.18} />
+      {sfx.map(([at, file, vol], i) => (
+        <Sequence key={i} from={at}>
+          <Audio src={staticFile(`audio/${file}.mp3`)} volume={vol} />
+        </Sequence>
+      ))}
       <Sequence durationInFrames={S1}>
         <SceneThreat dur={S1} />
       </Sequence>
