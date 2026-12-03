@@ -3,6 +3,7 @@ import { FrostAdComposition } from "./Ad";
 import { FrostTrailerComposition } from "./Trailer";
 import { FrostLaunchComposition } from "./Launch";
 import { FrostSiteComposition } from "./SiteTrailer";
+import { FrostCutComposition } from "./Cut";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -12,6 +13,7 @@ export const RemotionRoot: React.FC = () => {
       <FrostTrailerComposition />
       <FrostLaunchComposition />
       <FrostSiteComposition />
+      <FrostCutComposition />
     </>
   );
 };
