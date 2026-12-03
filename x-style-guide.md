@@ -72,26 +72,36 @@ CA: [contract address]
 
 ## Запуск акаунта: порядок постів
 
-Референс: @Hedgehold ($HEDGE, pump.fun). Порядок від першого посту до останнього:
+Референси: @Hedgehold ($HEDGE) і @NullRingSOL ($NULL), обидва pump.fun. Порядок відновлено за стрічкою, сусідні пости можуть мінятись місцями.
 
-| # | Пост | Що робить | Приклад Hedge |
-|---|---|---|---|
-| 0 | **Профіль** | Біо: слоган + сайт + чейн + механіка в 1 рядок. Банер із головною обіцянкою. | «Hedge your bags. hedgehodl.com / On @solana / Every 15% drop, the fund buys the bottom...» Банер: «When it dumps, you get paid.» |
-| 1 | **X Article: проблема** | Біль аудиторії, нарратив, чому проєкт існує. Можна пропустити й почати з п.2. | «Every holder knows the feeling. You held, it dumped, you got nothing.» |
-| 2 | **Головний пост: що за проєкт** | Хук з користю + тікер + платформа + коротко механіка + відео. | «We built a memecoin that pays you when it dumps. $HEDGE on Pump.fun. Every trade pays a creator fee...» |
-| 3 | **Підігрів: сайт** | Ведемо на сайт, скрін сайту. | «Updated the site with the CA. hedgehodl.com» |
-| 4 | **Пруф довіри** | Лок / бьорн з посиланням (Streamflow тощо). | «Supply locked» + Streamflow |
-| 5 | **Пояснення: відео** | Як працює, коротке відео. | «How $HEDGE actually works» |
-| 6 | **Пояснення: тред/карусель** | Покроково 1-2-3 + інфографіка-карусель. | «How hedgehodl.com actually works? From start to finish: 1. ... 2. ... 3. ...» |
-| 7 | **Активність / терміновість** | Короткий анонс дії, що відбувається зараз. | «Will do buybacks in 5 minutes» |
-| 8 | **CA пост (закріпити)** | Тільки «CA: адреса». Закріплюється в профілі. | «CA: GM9i...pump» |
+### Загальна схема
 
-Принципи:
-- Спочатку проблема й користь, потім сайт і довіра, потім механіка, потім CA.
-- CA пост максимально голий і закріплений.
-- Кожен пост має медіа: відео, скрін, картка, карусель.
-- Тексти короткі, механіка цифрами (15% drop, creator fee, locked до дати).
-- Порядок адаптується під проєкт: Article можна прибрати, CA можна дропнути раніше, якщо токен уже live.
+| # | Пост | Що робить | Hedge | Null Ring |
+|---|---|---|---|---|
+| 0 | **Профіль** | Біо: що це + сайт + чейн/партнер + механіка 1 рядком. Банер з назвою або обіцянкою. | «Hedge your bags. On @solana. Every 15% drop, the fund buys the bottom...» | «Shielded wallet, private transfers, zero custody. Powered by @helius rings...» |
+| 1 | **Інтро / хук** | Біль + рішення в 3–5 рядках. Без CA. | X Article: «You held, it dumped, you got nothing.» | «Your wallet is public. Your amounts don't have to be. Introducing Null Ring, a private balance on Solana. No custody. No contracts of our own.» |
+| 2 | **Головний пост: live** | Продукт працює + сайт + механіка + відео. | «We built a memecoin that pays you when it dumps. $HEDGE on Pump.fun...» + відео | «Null Ring is LIVE on Solana mainnet. nullring.dev» + опис + відео |
+| 3 | **X Article** | Довгий розбір: проблема, як працює. Можна до або після п.2. | (п.1) | «Send anything, show nothing: introducing Null Ring» |
+| 4 | **Пруф: лок** | «Supply locked» / «Locked supply:» + Streamflow. | 27,304,180 HEDGE | 15,475,612 NULL |
+| 5 | **Сайт / tech proof** | Скрін сайту, «працює». Часто з «CA: SOON». | «Updated the site with the CA.» | «Tech is working: nullring.dev» |
+| 6 | **Терміновість** | Подія через N хвилин. | «Will do buybacks in 5 minutes» | «We will start doing buybacks in 10 Minutes» |
+| 7 | **CA дроп** | CA + 1–2 рядки про продукт + медіа (live-статистика). | «CA: ...» | «CA: ... Exactly what Solana sees, action by action.» + live stats |
+| 8 | **Пост-CA контент** | Додаткові локи/бьорни, схеми, пояснення механіки. | «How it actually works? 1. 2. 3.» + карусель, відео | «Old dev supply will be locked and burned» + Streamflow; схема ZK proof |
+| 9 | **Анти-фейк** | «Only official CA:» + інфографіка. | — | «Only official CA:» + Public vs Private transfer |
+| 10 | **Закріп** | Голий «CA: адреса», pinned. | «CA: GM9i...pump» | «CA: H8YF...pump» |
+
+### Принципи
+
+- Перший пост: біль аудиторії + що робить продукт. Без CA і без хайпу.
+- До CA будуємо довіру: live продукт, сайт, лок supply.
+- Перед CA тизер терміновості («buybacks in 10 minutes», «CA: SOON» на сайті).
+- Після CA: пруфи, механіка, схеми, анти-фейк «Only official CA».
+- Закріплений пост: тільки CA.
+- Кожен пост з медіа: відео, скрін сайту, Streamflow, схема, порівняння, live-статистика.
+- Тексти короткі. Довге пояснення йде в X Article.
+- Обидва акаунти пишуть без сленгу й майже без емодзі: тон «тихий продукт», не мем. Під мем-проєкт тон міняю.
+- Партнер/інфраструктура в біо й інтро («Powered by @helius»), тільки якщо це правда.
+- Порядок адаптую під проєкт.
 
 ## Набір під кожен проєкт
 
