@@ -5,6 +5,7 @@ import { FrostLaunchComposition } from "./Launch";
 import { FrostSiteComposition } from "./SiteTrailer";
 import { FrostCutComposition } from "./Cut";
 import { FrostLiveComposition } from "./Live";
+import { FrostCAComposition } from "./CA";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -16,6 +17,7 @@ export const RemotionRoot: React.FC = () => {
       <FrostSiteComposition />
       <FrostCutComposition />
       <FrostLiveComposition />
+      <FrostCAComposition />
     </>
   );
 };
