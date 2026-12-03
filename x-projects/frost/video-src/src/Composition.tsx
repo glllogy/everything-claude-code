@@ -9,6 +9,7 @@ import {
   useCurrentFrame,
 } from "remotion";
 import { staticFile, continueRender, delayRender } from "remotion";
+import { Audio } from "@remotion/media";
 
 const saira = "FrostSaira";
 const mono = "FrostMono";
@@ -282,7 +283,7 @@ const SceneFiles: React.FC<{ dur: number }> = ({ dur }) => {
 
 const SceneCard: React.FC<{ dur: number }> = ({ dur }) => {
   const f = useCurrentFrame();
-  const level = interpolate(f, [55, 85], [1, 2], {
+  const level = interpolate(f, [95, 115], [1, 2], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
@@ -405,16 +406,24 @@ const SceneOutro: React.FC = () => {
   );
 };
 
-const S1 = 105;
-const S2 = 120;
-const S3 = 135;
-const S4 = 90;
+const S1 = 115;
+const S2 = 115;
+const S3 = 150;
+const S4 = 100;
 const TOTAL = S1 + S2 + S3 + S4;
 
 export const FrostIntro: React.FC = () => {
   return (
     <AbsoluteFill>
       <Aurora />
+      <Audio
+        src={staticFile("audio/ambient.mp3")}
+        volume={(f) => interpolate(f, [0, 20, TOTAL - 25, TOTAL], [0, 0.45, 0.45, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })}
+      />
+      <Sequence from={6}><Audio src={staticFile("audio/vo1.mp3")} /></Sequence>
+      <Sequence from={S1 + 10}><Audio src={staticFile("audio/vo2.mp3")} /></Sequence>
+      <Sequence from={S1 + S2 + 8}><Audio src={staticFile("audio/vo3.mp3")} /></Sequence>
+      <Sequence from={S1 + S2 + S3 + 8}><Audio src={staticFile("audio/vo4.mp3")} /></Sequence>
       <Sequence durationInFrames={S1}>
         <SceneThreat dur={S1} />
       </Sequence>
