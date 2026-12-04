@@ -7,7 +7,7 @@ const SERIF = "CutSerif";
 const MONO = "CutAzeret";
 
 // condensed billing-block type, the way film posters set the credits
-const bill = (size: number, color = "rgba(226,238,234,0.72)", weight = 300): React.CSSProperties => ({
+export const bill = (size: number, color = "rgba(226,238,234,0.72)", weight = 300): React.CSSProperties => ({
   fontFamily: SANS,
   fontStretch: "50%",
   fontWeight: weight,
@@ -41,7 +41,7 @@ const Snow: React.FC<{ w: number; h: number; n: number; seed: string }> = ({ w, 
   </svg>
 );
 
-const Grain: React.FC<{ w: number; h: number }> = ({ w, h }) => (
+export const Grain: React.FC<{ w: number; h: number }> = ({ w, h }) => (
   <svg width={w} height={h} style={{ position: "absolute", left: 0, top: 0, mixBlendMode: "overlay", opacity: 0.22 }}>
     <filter id="g">
       <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves={2} seed={7} />
@@ -51,7 +51,7 @@ const Grain: React.FC<{ w: number; h: number }> = ({ w, h }) => (
   </svg>
 );
 
-const Rating: React.FC<{ scale?: number }> = ({ scale = 1 }) => (
+export const Rating: React.FC<{ scale?: number }> = ({ scale = 1 }) => (
   <div style={{ display: "flex", border: "1.5px solid rgba(226,238,234,0.7)", transform: `scale(${scale})`, transformOrigin: "0 100%" }}>
     <div style={{ ...bill(40, "#e8f2ee", 800), padding: "6px 10px", borderRight: "1.5px solid rgba(226,238,234,0.7)", display: "flex", alignItems: "center" }}>CRYO-5</div>
     <div style={{ padding: "5px 10px", width: 250 }}>
@@ -61,7 +61,7 @@ const Rating: React.FC<{ scale?: number }> = ({ scale = 1 }) => (
   </div>
 );
 
-const Billing: React.FC<{ width: number; align?: "center" | "left" }> = ({ width, align = "center" }) => (
+export const Billing: React.FC<{ width: number; align?: "center" | "left" }> = ({ width, align = "center" }) => (
   <div style={{ width, textAlign: align }}>
     <div style={{ ...bill(27), letterSpacing: "0.04em" }}>
       FROST PROTOCOL <span style={bill(17)}>presents</span> A STORY IN TWELVE FILES <span style={bill(17)}>starring</span> RIME · NÉVÉ · FIRN · HOARFROST · SERAC

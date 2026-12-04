@@ -8,6 +8,7 @@ import { FrostLiveComposition } from "./Live";
 import { FrostCAComposition } from "./CA";
 import { PostsComposition } from "./Posts";
 import { OneSheetComposition } from "./OneSheet";
+import { OneSheetFilmComposition } from "./OneSheetFilm";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -22,6 +23,7 @@ export const RemotionRoot: React.FC = () => {
       <FrostCAComposition />
       <PostsComposition />
       <OneSheetComposition />
+      <OneSheetFilmComposition />
     </>
   );
 };
